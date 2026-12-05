@@ -1,4 +1,4 @@
-# Release Readiness Dashboard
+# Release Control — Release Readiness Dashboard
 
 A TypeScript portfolio project that translates technical release evidence into an explainable business decision: **Ready**, **Risk review**, or **Blocked**.
 
@@ -28,6 +28,9 @@ npm run typecheck
 ## Policy
 The default minimum test pass rate is 95%. Any critical defect, failed/pending CI, missing required approval, or insufficient test evidence blocks release. High-priority bugs trigger risk review if no blocker exists. The threshold is a demonstration policy, not an industry standard. "Ready" means these checks pass, not a guarantee of production safety.
 
+## Interface
+A light mission-control console with cobalt accents, Space Grotesk headings, IBM Plex Mono instrumentation, a responsive navigation rail, and a dedicated policy reference page. Gate findings animate into view; reduced-motion preferences disable animation. The previous portfolio-inspired styling has been replaced with a distinct project identity.
+
 ## Dashboard
 Editable release evidence, three synthetic scenarios, a configurable test threshold, JSON import/export, and explanations for every decision. Changes hide stale decisions until you evaluate again. Imported names are rendered as text, never HTML.
 
@@ -39,7 +42,7 @@ python3 -m http.server 8080
 Visit http://localhost:8080. Browser modules require serving over HTTP, not opening the HTML file directly. Built JavaScript is checked in under `dist/` for GitHub Pages. Rebuild it after changing TypeScript.
 
 ## Roadmap
-Automated CI checks, a portfolio integration, more policy controls, and an optional read-only GitHub adapter. No credentials or private company data are used.
+More policy controls and an optional read-only GitHub adapter. Automated CI and a portfolio project link are implemented. No credentials or private company data are used.
 
 ## Limitations
 This is a decision-support demo, not a deployment gate. Inputs and approvals are self-reported. It cannot verify freshness, approve risk exceptions, or deploy code. Files stay in the browser and are not persisted. Evidence exports contain the release inputs; the chosen threshold is a separate session setting.

@@ -23,6 +23,19 @@ function render(input) {
     const badge = document.querySelector('#decision');
     badge.textContent = labels[result.decision];
     badge.dataset.state = result.decision;
+    const verdict = document.querySelector('#verdict');
+    verdict.dataset.state = result.decision;
+    document.querySelector('#verdict-label').textContent = { ready: 'READY', review: 'RISK REVIEW', blocked: 'BLOCKED' }[result.decision];
+    document.querySelector('#decision-detail').textContent = { ready: 'All configured checks passed. Confirm the broader release context before deploying.', review: 'No blocking checks. High-priority defects still need a documented risk decision.', blocked: 'Resolve the blocking checks below before proceeding with this release.' }[result.decision];
+    const blockingCount = result.findings.filter(f => f.status === 'block').length;
+    document.querySelector('#gates-passed').textContent = String(result.findings.filter(f => f.status === 'pass').length);
+    document.querySelector('#signal').style.setProperty('--angle', `${blockingCount / 5 * 360}deg`);
+    document.querySelector('#test-meter').style.width = `${(result.passRate ?? 0) * 100}%`;
+    document.querySelector('#high-count').textContent = String(input.highBugs);
+    document.querySelector('#approval-count').textContent = `${input.approvals.received}/${input.approvals.required}`;
+    verdict.classList.remove('animate-in');
+    requestAnimationFrame(() => verdict.classList.add('animate-in'));
+    document.querySelector('#empty-state').setAttribute('hidden', '');
     document.querySelector('#release-name').textContent = input.name;
     document.querySelector('#pass-rate').textContent = result.passRate === null ? 'No evidence' : `${(result.passRate * 100).toFixed(1)}%`;
     document.querySelector('#blockers').textContent = String(result.findings.filter(f => f.status === 'block').length);
@@ -46,7 +59,7 @@ function render(input) {
     document.querySelector('#result').removeAttribute('hidden');
     error.textContent = '';
 }
-function reportError(e) { error.textContent = e instanceof Error ? e.message : 'Unable to evaluate release.'; document.querySelector('#result').setAttribute('hidden', ''); }
+function reportError(e) { error.textContent = e instanceof Error ? e.message : 'Unable to evaluate release.'; document.querySelector('#result').setAttribute('hidden', ''); document.querySelector('#empty-state').removeAttribute('hidden'); }
 function evaluate() { try {
     if (!form.reportValidity()) {
         document.querySelector('#result').setAttribute('hidden', '');
@@ -58,8 +71,8 @@ catch (e) {
     reportError(e);
 } }
 form.addEventListener('submit', event => { event.preventDefault(); evaluate(); });
-form.addEventListener('input', () => { document.querySelector('#result').setAttribute('hidden', ''); error.textContent = 'Evidence changed. Select Evaluate release to update the decision.'; });
-document.querySelectorAll('[data-scenario]').forEach(button => button.addEventListener('click', () => { populate(scenarios[button.dataset.scenario]); evaluate(); }));
+form.addEventListener('input', () => { document.querySelector('#result').setAttribute('hidden', ''); error.textContent = 'Evidence changed. Select Evaluate release to update the decision.'; document.querySelector('#empty-state').removeAttribute('hidden'); document.querySelectorAll('[data-scenario]').forEach(b => b.setAttribute('aria-pressed', 'false')); });
+document.querySelectorAll('[data-scenario]').forEach(button => button.addEventListener('click', () => { populate(scenarios[button.dataset.scenario]); document.querySelectorAll('[data-scenario]').forEach(b => b.setAttribute('aria-pressed', String(b === button))); evaluate(); }));
 document.querySelector('#import').addEventListener('change', async (event) => {
     const element = event.target;
     const file = element.files?.[0];
@@ -70,6 +83,7 @@ document.querySelector('#import').addEventListener('change', async (event) => {
             throw new Error('Use a JSON file smaller than 100 KB.');
         const input = parseRelease(JSON.parse(await file.text()));
         populate(input);
+        document.querySelectorAll('[data-scenario]').forEach(b => b.setAttribute('aria-pressed', 'false'));
         evaluate();
     }
     catch (e) {
