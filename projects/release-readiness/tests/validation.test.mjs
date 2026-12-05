@@ -82,6 +82,13 @@ test('CI strings are case-sensitive and do not accept padding or missing values'
   }
 });
 
+test('imported CI status must be a string, not an array that converts to a valid status', () => {
+  for (const ci of [['passed'], ['failed'], ['pending']]) {
+    const imported = JSON.parse(JSON.stringify({ ...validRelease(), ci }));
+    assert.throws(() => parseRelease(imported), /CI must be/);
+  }
+});
+
 test('failed validation does not modify caller-owned evidence', () => {
   const input = validRelease();
   input.approvals.required = -1;

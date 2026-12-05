@@ -16,9 +16,10 @@ export function parseRelease(value: unknown): ReleaseInput {
   if (!object(value) || typeof value.name !== 'string' || !value.name.trim()) throw new Error('A nonempty release name is required.');
   if (!object(value.tests) || !integer(value.tests.passed) || !integer(value.tests.total) || value.tests.passed > value.tests.total) throw new Error('Tests must contain nonnegative integer counts, with passed no greater than total.');
   if (!integer(value.criticalBugs) || !integer(value.highBugs)) throw new Error('Bug counts must be nonnegative integers.');
-  if (!['passed', 'failed', 'pending'].includes(String(value.ci))) throw new Error('CI must be passed, failed, or pending.');
+  const ci = value.ci;
+  if (ci !== 'passed' && ci !== 'failed' && ci !== 'pending') throw new Error('CI must be passed, failed, or pending.');
   if (!object(value.approvals) || !integer(value.approvals.received) || !integer(value.approvals.required)) throw new Error('Approval counts must be nonnegative integers.');
-  return { name: value.name.trim(), tests: { passed: value.tests.passed, total: value.tests.total }, criticalBugs: value.criticalBugs, highBugs: value.highBugs, ci: value.ci as ReleaseInput['ci'], approvals: { received: value.approvals.received, required: value.approvals.required } };
+  return { name: value.name.trim(), tests: { passed: value.tests.passed, total: value.tests.total }, criticalBugs: value.criticalBugs, highBugs: value.highBugs, ci, approvals: { received: value.approvals.received, required: value.approvals.required } };
 }
 /** Pure, deterministic policy evaluation; a warning can never cancel a blocker. */
 export function assessRelease(raw: ReleaseInput, policy: Policy = { minimumPassRate: 0.95 }): Assessment {

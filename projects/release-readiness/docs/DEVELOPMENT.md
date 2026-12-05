@@ -67,7 +67,7 @@ Run these commands from the project directory:
 | `policy.test.mjs` | Threshold endpoints, unrounded comparisons, approval gaps, multiple blockers, warning precedence, and invalid policy values | `node --test tests/policy.test.mjs` |
 | `evidence-contract.test.mjs` | Actual JSON fixtures, known decisions and findings, fixture inventory, and serialization/reparse stability | `node --test tests/evidence-contract.test.mjs` |
 
-The suite currently reports 108 tests including nested validation subtests. The count is not a coverage percentage. Prefer a case that guards a real failure mode over assertions that merely restate implementation details.
+Prefer a case that guards a real failure mode over assertions that merely restate implementation details.
 
 The Node suites do not prove browser layout, keyboard behavior, file-picker events, downloaded Blob behavior, cross-page transitions, or screen-reader announcements. A successful build also does not prove these interactions. Review browser behavior separately when changing the interface.
 
@@ -81,7 +81,7 @@ GitHub Pages has its own build and deployment run. Passing the project checks an
 
 - Evidence, approvals, and CI status are self-reported. There is no authenticated CI adapter, audit trail, risk approval process, or deployment integration.
 - The browser rejects import files larger than 100,000 bytes. The pure parser does not enforce file size or the form's 160-character name limit; those checks belong to different layers.
-- The runtime CI check currently compares `String(value.ci)` against supported values. Non-string values with matching string coercion are not comprehensively rejected. For example, JSON `"ci": ["passed"]` passes that check but does not count as a passing CI gate. Tightening this is a separately scoped behavior change, not a tests-only maintenance edit.
+- The parser requires a CI status string of `passed`, `failed`, or `pending`. It rejects other JSON types without converting them to strings.
 - JSON cannot faithfully preserve nonfinite numbers or `undefined`. Input validation tests exercise those JavaScript values directly, while fixture tests exercise ordinary JSON-compatible evidence.
 - A ready decision means only that the configured gates passed. Security reviews, rollback planning, performance budgets, data migration safety, and release-owner judgment remain outside this model.
 
