@@ -1,0 +1,8 @@
+{
+  "name": "Checkout service 3.1",
+  "tests": { "passed": 178, "total": 200 },
+  "criticalBugs": 1,
+  "highBugs": 3,
+  "ci": "pending",
+  "approvals": { "received": 1, "required": 2 }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Billing improvements 1.8",
+  "tests": { "passed": 96, "total": 100 },
+  "criticalBugs": 0,
+  "highBugs": 2,
+  "ci": "passed",
+  "approvals": { "received": 2, "required": 2 }
+}

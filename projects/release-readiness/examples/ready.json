@@ -1,0 +1,8 @@
+{
+  "name": "Customer portal 2.4",
+  "tests": { "passed": 198, "total": 200 },
+  "criticalBugs": 0,
+  "highBugs": 0,
+  "ci": "passed",
+  "approvals": { "received": 2, "required": 2 }
+}
