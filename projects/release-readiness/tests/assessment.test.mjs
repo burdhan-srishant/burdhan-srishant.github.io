@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assessRelease, parseRelease } from '../src/assessment.ts';
+const good = () => ({ name: 'Customer portal 2.4', tests: { passed: 100, total: 100 }, criticalBugs: 0, highBugs: 0, ci: 'passed', approvals: { received: 2, required: 2 } });
+test('all evidence passing permits release', () => assert.equal(assessRelease(good()).decision, 'ready'));
+test('critical defects block even if every test passes', () => assert.equal(assessRelease({ ...good(), criticalBugs: 1 }).decision, 'blocked'));
+test('pending and failed CI both block release', () => { for (const ci of ['pending', 'failed']) assert.equal(assessRelease({ ...good(), ci }).decision, 'blocked'); });
+test('no tests is missing evidence, never a 100% pass', () => { const r = assessRelease({ ...good(), tests: { passed: 0, total: 0 } }); assert.equal(r.passRate, null); assert.equal(r.decision, 'blocked'); });
+test('95% boundary is inclusive; immediately below is blocked', () => { assert.equal(assessRelease({ ...good(), tests: { passed: 95, total: 100 } }).decision, 'ready'); assert.equal(assessRelease({ ...good(), tests: { passed: 94, total: 100 } }).decision, 'blocked'); });
+test('high-priority bugs require review without hiding blockers', () => { assert.equal(assessRelease({ ...good(), highBugs: 1 }).decision, 'review'); assert.equal(assessRelease({ ...good(), highBugs: 1, criticalBugs: 1 }).decision, 'blocked'); });
+test('missing approvals block release', () => assert.equal(assessRelease({ ...good(), approvals: { received: 1, required: 2 } }).decision, 'blocked'));
+test('rejects malformed JSON, fractional/negative counts, and unknown CI', () => { for (const x of [null, {}, { ...good(), highBugs: -1 }, { ...good(), criticalBugs: 1.2 }, { ...good(), ci: 'unknown' }, { ...good(), tests: { passed: 101, total: 100 } }]) assert.throws(() => parseRelease(x)); });
+test('rejects invalid policy thresholds', () => { for (const minimumPassRate of [NaN, -1, 2]) assert.throws(() => assessRelease(good(), { minimumPassRate })); });
+test('does not mutate its input', () => { const input = good(); const before = structuredClone(input); assessRelease(input); assert.deepEqual(input, before); });
