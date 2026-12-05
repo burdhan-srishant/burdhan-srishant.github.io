@@ -21,7 +21,7 @@ node --test tests/*.test.mjs
 For static type checking:
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm run typecheck
 ```
 
@@ -43,6 +43,10 @@ Visit http://localhost:8080. Browser modules require serving over HTTP, not open
 
 ## Roadmap
 More policy controls and an optional read-only GitHub adapter. Automated CI and a portfolio project link are implemented. No credentials or private company data are used.
+
+## Developer resources
+- [Developer guide](docs/DEVELOPMENT.md): reproducible setup, module responsibilities, test coverage, build checks, and known limitations.
+- [Synthetic evidence examples](examples/README.md): downloadable fixtures and browser import/export steps.
 
 ## Limitations
 This is a decision-support demo, not a deployment gate. Inputs and approvals are self-reported. It cannot verify freshness, approve risk exceptions, or deploy code. Files stay in the browser and are not persisted. Evidence exports contain the release inputs; the chosen threshold is a separate session setting.
