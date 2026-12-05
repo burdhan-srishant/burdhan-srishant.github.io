@@ -4,7 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Explainable release decisions from tests, defects, CI status, and approvals.",
-  "engines": { "node": ">=24" },
-  "scripts": { "test": "node --test tests/*.test.mjs", "typecheck": "tsc --noEmit" },
-  "devDependencies": { "typescript": "~5.9.3" }
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
 }
