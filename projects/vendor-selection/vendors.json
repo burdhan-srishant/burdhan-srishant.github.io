@@ -1,0 +1,6 @@
+[
+  {"name":"Alder Systems","cost":56000,"reliability":99.20,"security":72,"effort":8},
+  {"name":"Meridian Labs","cost":89000,"reliability":99.80,"security":88,"effort":13},
+  {"name":"Northline Cloud","cost":127000,"reliability":99.98,"security":98,"effort":18},
+  {"name":"Fieldstone Works","cost":78000,"reliability":98.80,"security":77,"effort":5}
+]
