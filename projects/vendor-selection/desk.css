@@ -39,3 +39,12 @@ thead{background:var(--tint);font-size:.85rem}
 .note{padding-block:1rem;color:var(--muted);font-size:.85rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:42rem){.wrap{width:calc(100% - 2rem)}.spread{grid-template-columns:1fr}.mast .wrap{flex-wrap:wrap}.table-scroll{margin-bottom:.5rem}}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.3rem}
+.presets button{font-size:.825rem;margin:0;padding:.45rem .65rem;min-height:2.5rem}
+.presets button[aria-pressed=true]{color:var(--paper);background:var(--rust)}
+.contributions{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem}
+.weight-share{display:block;font-size:.76rem;color:var(--muted);font-weight:500}
+.breakdown-total{font-weight:750;color:var(--rust)}
+@media(prefers-reduced-motion:no-preference){
+  button{transition:background-color .18s ease,color .18s ease}
+}

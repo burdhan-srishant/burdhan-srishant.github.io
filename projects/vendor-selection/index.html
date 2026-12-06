@@ -19,6 +19,12 @@
 <section class="priorities" aria-labelledby="weights-title">
 <p class="eyebrow">Inputs</p><h2 id="weights-title">Set your priorities</h2>
 <p id="weights-help">Weights are relative. Raising one makes it count more in the comparison.</p>
+<div class="presets" role="group" aria-label="Priority presets">
+<button type="button" data-preset="balanced" aria-pressed="true">Balanced</button>
+<button type="button" data-preset="budget" aria-pressed="false">Budget first</button>
+<button type="button" data-preset="assurance" aria-pressed="false">Risk first</button>
+<button type="button" data-preset="speed" aria-pressed="false">Fast rollout</button>
+</div>
 <form id="weights" aria-describedby="weights-help">
 <label for="cost">Annual cost <output id="cost-value" for="cost">30</output></label>
 <input id="cost" name="cost" type="range" min="0" max="100" value="30">
@@ -46,6 +52,15 @@
 <th scope="col">Vendor</th><th scope="col">Annual cost</th><th scope="col">Uptime</th><th scope="col">Security checklist</th><th scope="col">Implementation</th>
 </tr></thead><tbody id="proposals"></tbody></table>
 </div>
+</section>
+<section class="contributions" aria-labelledby="contribution-title">
+<p class="eyebrow">Score breakdown</p><h2 id="contribution-title">What drives the score</h2>
+<p>Each cell shows the points a criterion adds at the current weights. The column headers show each criterion’s share of the total weight. Displayed points are rounded separately.</p>
+<p id="contribution-empty" hidden>Add a positive weight to see the breakdown.</p>
+<div class="table-scroll" id="contribution-region" tabindex="0" role="region" aria-label="Weighted score breakdown, horizontally scrollable if needed">
+<table><caption class="sr-only">Weighted score contributions by vendor</caption>
+<thead><tr><th scope="col">Vendor</th><th scope="col" data-share="cost">Annual cost</th><th scope="col" data-share="reliability">Reliability</th><th scope="col" data-share="security">Security</th><th scope="col" data-share="effort">Implementation</th><th scope="col">Total</th></tr></thead>
+<tbody id="contribution-rows"></tbody></table></div>
 </section>
 <footer class="note">Synthetic proposals for demonstration. The model uses fixed scoring bands and does not verify compliance, security, or vendor claims.</footer>
 </main></body></html>

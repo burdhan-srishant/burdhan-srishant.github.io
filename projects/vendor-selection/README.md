@@ -20,3 +20,8 @@ reweights those scores when the sliders move. After changing the Python model or
 proposal data, run `python3 build_data.py` and commit the regenerated module.
 With Node.js installed, `python3 -m unittest -v` also runs the actual browser
 ranking module against the Python engine for 56 weight configurations.
+
+The browser offers four starting profiles: Balanced, Budget first, Risk first,
+and Fast rollout. Edit their sliders to explore a custom profile. The breakdown
+shows each criterion’s weight share and the points it adds to each vendor's
+total; individual displayed values are rounded only for presentation.

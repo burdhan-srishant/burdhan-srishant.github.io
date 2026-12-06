@@ -6,6 +6,18 @@ const form = document.querySelector('#weights');
 const ranking = document.querySelector('#ranking');
 const table = document.querySelector('#proposals');
 const status = document.querySelector('#status');
+const presets = {
+  balanced: data.weights,
+  budget: { cost: 65, reliability: 15, security: 10, effort: 10 },
+  assurance: { cost: 10, reliability: 40, security: 40, effort: 10 },
+  speed: { cost: 15, reliability: 10, security: 15, effort: 60 },
+};
+const presetButtons = document.querySelectorAll('[data-preset]');
+const breakdown = document.querySelector('#contribution-rows');
+const breakdownRegion = document.querySelector('#contribution-region');
+const breakdownEmpty = document.querySelector('#contribution-empty');
+const columns = Object.fromEntries([...document.querySelectorAll('[data-share]')]
+  .map(column => [column.dataset.share, column]));
 const fields = Object.fromEntries(data.criteria.map(key => [key, form.elements.namedItem(key)]));
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -16,21 +28,47 @@ function element(tag, content, className = '') {
   return node;
 }
 
+function showBreakdown(rows, weights) {
+  breakdownRegion.hidden = !rows.length;
+  breakdownEmpty.hidden = Boolean(rows.length);
+  breakdown.replaceChildren();
+  if (!rows.length) return;
+  const weightTotal = data.criteria.reduce((sum, key) => sum + weights[key], 0);
+  for (const key of data.criteria) {
+    const share = weights[key] / weightTotal * 100;
+    columns[key].replaceChildren(document.createTextNode(labels[key]),
+      element('small', share.toFixed(1) + '% weight', 'weight-share'));
+  }
+  for (const row of rows) {
+    const tr = document.createElement('tr');
+    const name = element('th', row.name);
+    name.scope = 'row';
+    tr.append(name, ...data.criteria.map(key => element('td', row.contributions[key].toFixed(1))),
+      element('td', row.total.toFixed(1), 'breakdown-total'));
+    breakdown.append(tr);
+  }
+}
+
 function render(announce = false) {
   const weights = Object.fromEntries(data.criteria.map(key => [key, fields[key].valueAsNumber]));
   for (const [key, value] of Object.entries(weights)) document.getElementById(key + '-value').value = value;
+  for (const button of presetButtons) {
+    const matches = data.criteria.every(key => presets[button.dataset.preset][key] === weights[key]);
+    button.setAttribute('aria-pressed', String(matches));
+  }
   let results;
   try {
     results = rankVendors(data, weights);
   } catch (error) {
     ranking.replaceChildren(element('li', error.message));
-    status.textContent = error.message;
+    showBreakdown([], weights);
+    if (announce) status.textContent = error.message;
     return;
   }
   ranking.replaceChildren(...results.map((row, index) => {
     const item = element('li', '', index === 0 ? 'leader' : '');
     const text = element('span', row.name, 'vendor-name');
-    if (index === 0) {
+    if (row.total === results[0].total) {
       const tied = results[1]?.total === row.total;
       text.append(element('small', tied ? 'Tied for highest' : 'Highest score'));
     }
@@ -42,6 +80,7 @@ function render(announce = false) {
     item.append(text, meter, element('strong', row.total.toFixed(1), 'score'));
     return item;
   }));
+  showBreakdown(results, weights);
   const leader = results[0];
   if (announce) status.textContent = results[1]?.total === leader.total
     ? 'The highest score is tied.'
@@ -58,13 +97,22 @@ for (const row of data.vendors) {
     element('td', row.metrics.effort + ' weeks'));
   table.append(tr);
 }
-for (const key of data.criteria) fields[key].value = data.weights[key];
+function applyWeights(weights) {
+  for (const key of data.criteria) fields[key].value = weights[key];
+}
+applyWeights(data.weights);
+for (const button of presetButtons) {
+  button.addEventListener('click', () => {
+    applyWeights(presets[button.dataset.preset]);
+    render(true);
+  });
+}
 form.addEventListener('input', () => render());
 form.addEventListener('change', () => render(true));
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('reset', event => {
   event.preventDefault();
-  for (const [key, field] of Object.entries(fields)) field.value = data.weights[key];
+  applyWeights(data.weights);
   render(true);
 });
 for (const key of data.criteria) fields[key].setAttribute('aria-label', labels[key] + ' priority weight');
