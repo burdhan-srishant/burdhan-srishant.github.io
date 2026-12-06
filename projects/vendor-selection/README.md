@@ -7,3 +7,16 @@ A Python decision model for comparing fictional software vendors on annual cost,
 - `vendors.json` is synthetic. Scores are a comparison aid; they do not verify vendor claims, replace due diligence, or enforce procurement requirements.
 
 Fixed scoring bands keep the same vendor's score stable when another proposal is added. Lower cost and fewer implementation weeks score better. Check the source for the illustrative band endpoints. Rankings use unrounded totals, with names used to order exact ties.
+
+## Browser demo
+
+From this folder, run `python3 -m http.server 8000` and visit
+`http://localhost:8000/`. For the portfolio backlink to work locally, serve the
+repository root instead and open `/projects/vendor-selection/`.
+
+The static site needs no backend or external runtime. Python generates the fixed
+criterion scores and raw proposal data in `vendor-data.mjs`; browser JavaScript
+reweights those scores when the sliders move. After changing the Python model or
+proposal data, run `python3 build_data.py` and commit the regenerated module.
+With Node.js installed, `python3 -m unittest -v` also runs the actual browser
+ranking module against the Python engine for 56 weight configurations.

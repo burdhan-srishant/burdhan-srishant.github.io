@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare four fictional software vendors using adjustable procurement priorities and a transparent Python scoring model.">
+<title>Vendor Selection Simulator | Procurement Desk</title>
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="app.mjs"></script>
+</head><body>
+<a class="skip" href="#main">Skip to simulator</a>
+<header class="mast"><div class="wrap"><a href="../../">Srishant Burdhan</a><span>Decision tools / Procurement</span></div></header>
+<main class="wrap" id="main">
+<section class="hero">
+<p class="eyebrow">A procurement working paper</p>
+<h1>Vendor Selection<br><em>Simulator.</em></h1>
+<p class="lede">Price is only one part of the decision. Compare four fictional software vendors and see how the shortlist changes when your priorities do.</p>
+</section>
+<noscript><p class="note">Enable JavaScript to adjust priorities and calculate the comparison.</p></noscript>
+<div class="spread">
+<section class="priorities" aria-labelledby="weights-title">
+<p class="eyebrow">Inputs</p><h2 id="weights-title">Set your priorities</h2>
+<p id="weights-help">Weights are relative. Raising one makes it count more in the comparison.</p>
+<form id="weights" aria-describedby="weights-help">
+<label for="cost">Annual cost <output id="cost-value" for="cost">30</output></label>
+<input id="cost" name="cost" type="range" min="0" max="100" value="30">
+<label for="reliability">Reliability <output id="reliability-value" for="reliability">30</output></label>
+<input id="reliability" name="reliability" type="range" min="0" max="100" value="30">
+<label for="security">Security <output id="security-value" for="security">25</output></label>
+<input id="security" name="security" type="range" min="0" max="100" value="25">
+<label for="effort">Implementation effort <output id="effort-value" for="effort">15</output></label>
+<input id="effort" name="effort" type="range" min="0" max="100" value="15">
+<button type="reset">Reset weights</button>
+</form>
+</section>
+<section class="rank" aria-labelledby="ranking-title">
+<p class="eyebrow">Weighted result</p><h2 id="ranking-title">Vendor ranking</h2>
+<p>Scores are out of 100. Rank uses the full score before rounding.</p>
+<ol id="ranking"><li>Loading the comparison…</li></ol>
+<p id="status" role="status" class="sr-only"></p>
+</section>
+</div>
+<section class="proposals" aria-labelledby="proposals-title">
+<p class="eyebrow">Supplier dossier</p><h2 id="proposals-title">What each vendor offers</h2>
+<p>Compare the raw proposal figures behind the scores.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Vendor proposal metrics, horizontally scrollable if needed">
+<table><caption class="sr-only">Metrics for four synthetic vendor proposals</caption><thead><tr>
+<th scope="col">Vendor</th><th scope="col">Annual cost</th><th scope="col">Uptime</th><th scope="col">Security checklist</th><th scope="col">Implementation</th>
+</tr></thead><tbody id="proposals"></tbody></table>
+</div>
+</section>
+<footer class="note">Synthetic proposals for demonstration. The model uses fixed scoring bands and does not verify compliance, security, or vendor claims.</footer>
+</main></body></html>
