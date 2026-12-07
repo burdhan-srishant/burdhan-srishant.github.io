@@ -62,5 +62,14 @@
 <thead><tr><th scope="col">Vendor</th><th scope="col" data-share="cost">Annual cost</th><th scope="col" data-share="reliability">Reliability</th><th scope="col" data-share="security">Security</th><th scope="col" data-share="effort">Implementation</th><th scope="col">Total</th></tr></thead>
 <tbody id="contribution-rows"></tbody></table></div>
 </section>
+<section class="sensitivity" aria-labelledby="sensitivity-title">
+<p class="eyebrow">Sensitivity check</p><h2 id="sensitivity-title">What could change the leader?</h2>
+<p>Each row shows the closest whole-number setting in that direction that gives a different vendor an outright lead. The other three sliders stay fixed. If vendors currently share first place, a switch must put a vendor outside that group in first. Score gaps within one billionth of a point count as ties for this check.</p>
+<p id="sensitivity-note">Loading sensitivity checks…</p>
+<div class="table-scroll" id="sensitivity-region" tabindex="0" role="region" aria-label="Changes that produce a new leader, horizontally scrollable if needed" hidden>
+<table><caption class="sr-only">Nearest slider changes that produce a new outright leader</caption>
+<thead><tr><th scope="col">Priority</th><th scope="col">Slider change</th><th scope="col">New leader</th><th scope="col">Lead over second place</th></tr></thead>
+<tbody id="sensitivity-rows"></tbody></table></div>
+</section>
 <footer class="note">Synthetic proposals for demonstration. The model uses fixed scoring bands and does not verify compliance, security, or vendor claims.</footer>
 </main></body></html>

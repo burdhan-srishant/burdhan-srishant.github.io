@@ -25,3 +25,14 @@ The browser offers four starting profiles: Balanced, Budget first, Risk first,
 and Fast rollout. Edit their sliders to explore a custom profile. The breakdown
 shows each criterion’s weight share and the points it adds to each vendor's
 total; individual displayed values are rounded only for presentation.
+
+## Sensitivity check
+
+The demo tests each integer slider value from 0 to 100 while leaving the other
+three sliders unchanged. For each direction that can produce a different
+outright leader, it shows the closest setting and the resulting lead over second
+place. Gaps of at most one billionth of a point count as ties in this analysis,
+to avoid treating floating-point noise as a reversal. Current co-leaders are
+excluded as possible new leaders. An empty result does not rule out a switch
+that requires changing two or more weights. Run `node --test sensitivity.test.mjs`
+to check the analysis.

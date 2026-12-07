@@ -48,3 +48,6 @@ thead{background:var(--tint);font-size:.85rem}
 @media(prefers-reduced-motion:no-preference){
   button{transition:background-color .18s ease,color .18s ease}
 }
+.sensitivity{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem}
+.sensitivity>p:not(.eyebrow){max-width:66ch}
+.sensitivity tbody tr:first-child{background:var(--tint)}

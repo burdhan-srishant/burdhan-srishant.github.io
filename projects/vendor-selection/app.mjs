@@ -1,5 +1,6 @@
 import data from './vendor-data.mjs';
 import { rankVendors } from './ranking.mjs';
+import { findSwitches } from './sensitivity.mjs';
 
 const labels = { cost: 'Annual cost', reliability: 'Reliability', security: 'Security', effort: 'Implementation effort' };
 const form = document.querySelector('#weights');
@@ -13,6 +14,9 @@ const presets = {
   speed: { cost: 15, reliability: 10, security: 15, effort: 60 },
 };
 const presetButtons = document.querySelectorAll('[data-preset]');
+const sensitivity = document.querySelector('#sensitivity-rows');
+const sensitivityRegion = document.querySelector('#sensitivity-region');
+const sensitivityNote = document.querySelector('#sensitivity-note');
 const breakdown = document.querySelector('#contribution-rows');
 const breakdownRegion = document.querySelector('#contribution-region');
 const breakdownEmpty = document.querySelector('#contribution-empty');
@@ -49,6 +53,26 @@ function showBreakdown(rows, weights) {
   }
 }
 
+function showSensitivity(weights) {
+  const switches = weights ? findSwitches(data, weights) : [];
+  sensitivity.replaceChildren();
+  sensitivityRegion.hidden = !switches.length;
+  sensitivityNote.hidden = Boolean(switches.length);
+  sensitivityNote.textContent = weights
+    ? 'No single slider change in the 0–100 range gives a new vendor an outright lead.'
+    : 'Set at least one priority above zero to run the sensitivity check.';
+  for (const result of switches) {
+    const tr = document.createElement('tr');
+    const label = element('th', labels[result.key]);
+    label.scope = 'row';
+    const verb = result.to > result.from ? 'Raise' : 'Lower';
+    const margin = result.margin < .05 ? '<0.1 point' : result.margin.toFixed(1) + ' pts';
+    tr.append(label, element('td', verb + ' ' + result.from + ' to ' + result.to),
+      element('td', result.vendor), element('td', margin));
+    sensitivity.append(tr);
+  }
+}
+
 function render(announce = false) {
   const weights = Object.fromEntries(data.criteria.map(key => [key, fields[key].valueAsNumber]));
   for (const [key, value] of Object.entries(weights)) document.getElementById(key + '-value').value = value;
@@ -62,6 +86,7 @@ function render(announce = false) {
   } catch (error) {
     ranking.replaceChildren(element('li', error.message));
     showBreakdown([], weights);
+    showSensitivity(null);
     if (announce) status.textContent = error.message;
     return;
   }
@@ -81,6 +106,7 @@ function render(announce = false) {
     return item;
   }));
   showBreakdown(results, weights);
+  showSensitivity(weights);
   const leader = results[0];
   if (announce) status.textContent = results[1]?.total === leader.total
     ? 'The highest score is tied.'
