@@ -36,3 +36,7 @@ to avoid treating floating-point noise as a reversal. Current co-leaders are
 excluded as possible new leaders. An empty result does not rule out a switch
 that requires changing two or more weights. Run `node --test sensitivity.test.mjs`
 to check the analysis.
+
+The in-page scoring guide documents the four fixed bands, normalized weight
+shares, worked cost example, and tie handling. If the Python bands change,
+update the guide along with the generated browser data.

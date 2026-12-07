@@ -8,14 +8,15 @@
 </head><body>
 <a class="skip" href="#main">Skip to simulator</a>
 <header class="mast"><div class="wrap"><a href="../../">Srishant Burdhan</a><span>Decision tools / Procurement</span></div></header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
 <section class="hero">
 <p class="eyebrow">A procurement working paper</p>
 <h1>Vendor Selection<br><em>Simulator.</em></h1>
 <p class="lede">Price is only one part of the decision. Compare four fictional software vendors and see how the shortlist changes when your priorities do.</p>
+<p><a href="#methodology">How scores are calculated</a></p>
 </section>
 <noscript><p class="note">Enable JavaScript to adjust priorities and calculate the comparison.</p></noscript>
-<div class="spread">
+<div class="spread" id="simulator">
 <section class="priorities" aria-labelledby="weights-title">
 <p class="eyebrow">Inputs</p><h2 id="weights-title">Set your priorities</h2>
 <p id="weights-help">Weights are relative. Raising one makes it count more in the comparison.</p>
@@ -26,20 +27,20 @@
 <button type="button" data-preset="speed" aria-pressed="false">Fast rollout</button>
 </div>
 <form id="weights" aria-describedby="weights-help">
-<label for="cost">Annual cost <output id="cost-value" for="cost">30</output></label>
+<label for="cost">Annual cost <span class="slider-value" id="cost-value" aria-hidden="true">30</span></label>
 <input id="cost" name="cost" type="range" min="0" max="100" value="30">
-<label for="reliability">Reliability <output id="reliability-value" for="reliability">30</output></label>
+<label for="reliability">Reliability <span class="slider-value" id="reliability-value" aria-hidden="true">30</span></label>
 <input id="reliability" name="reliability" type="range" min="0" max="100" value="30">
-<label for="security">Security <output id="security-value" for="security">25</output></label>
+<label for="security">Security <span class="slider-value" id="security-value" aria-hidden="true">25</span></label>
 <input id="security" name="security" type="range" min="0" max="100" value="25">
-<label for="effort">Implementation effort <output id="effort-value" for="effort">15</output></label>
+<label for="effort">Implementation effort <span class="slider-value" id="effort-value" aria-hidden="true">15</span></label>
 <input id="effort" name="effort" type="range" min="0" max="100" value="15">
 <button type="reset">Reset weights</button>
 </form>
 </section>
 <section class="rank" aria-labelledby="ranking-title">
 <p class="eyebrow">Weighted result</p><h2 id="ranking-title">Vendor ranking</h2>
-<p>Scores are out of 100. Rank uses the full score before rounding.</p>
+<p>Scores are out of 100. Rank uses the full score before rounding. <a href="#methodology">See the scoring rules</a>.</p>
 <ol id="ranking"><li>Loading the comparison…</li></ol>
 <p id="status" role="status" class="sr-only"></p>
 </section>
@@ -70,6 +71,28 @@
 <table><caption class="sr-only">Nearest slider changes that produce a new outright leader</caption>
 <thead><tr><th scope="col">Priority</th><th scope="col">Slider change</th><th scope="col">New leader</th><th scope="col">Lead over second place</th></tr></thead>
 <tbody id="sensitivity-rows"></tbody></table></div>
+</section>
+<section class="methodology" id="methodology" aria-labelledby="method-title" tabindex="-1">
+<p class="eyebrow">Methodology</p><h2 id="method-title">How the ranking works</h2>
+<p>First, Python converts each raw proposal figure into a score from 0 to 100. Values between the endpoints are scored on a straight line. Values beyond an endpoint stay at 0 or 100. Because the endpoints are fixed, adding a proposal cannot change another vendor’s criterion scores.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scoring bands, horizontally scrollable if needed">
+<table><caption>Scoring bands for the fictional proposals</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">0 points</th><th scope="col">100 points</th></tr></thead>
+<tbody>
+<tr><th scope="row">Annual cost</th><td>$160,000</td><td>$40,000</td></tr>
+<tr><th scope="row">Uptime</th><td>98%</td><td>100%</td></tr>
+<tr><th scope="row">Security checklist</th><td>0%</td><td>100%</td></tr>
+<tr><th scope="row">Implementation effort</th><td>24 weeks</td><td>4 weeks</td></tr>
+</tbody></table></div>
+<div class="method-notes">
+<div><h3>From weights to points</h3>
+<p>The browser divides each slider value by the sum of all four values. A slider at 30 represents 30% only if the weights sum to 100. Each criterion’s points equal its score multiplied by its share of the weight; the total is the sum of those points.</p>
+<p><strong>Example:</strong> A $100,000 proposal is midway between the cost endpoints, so it earns 50 out of 100 for cost. If cost has 30% of the weight, it adds 15 points to the total.</p></div>
+<div><h3>Ties and limits</h3>
+<p>The ranking uses unrounded scores and lists exact ties alphabetically. Two displayed scores can look equal because they’re rounded. The sensitivity check has its own small tie tolerance to ignore floating-point noise.</p>
+<p>The bands and proposals are illustrative. This additive model allows strong scores to offset weak ones; it does not enforce hard budget, security, or compliance requirements. Apply mandatory requirements separately and verify claims before shortlisting real vendors.</p></div>
+</div>
+<p><a href="#simulator">Back to the simulator</a></p>
 </section>
 <footer class="note">Synthetic proposals for demonstration. The model uses fixed scoring bands and does not verify compliance, security, or vendor claims.</footer>
 </main></body></html>

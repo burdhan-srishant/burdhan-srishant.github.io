@@ -75,7 +75,7 @@ function showSensitivity(weights) {
 
 function render(announce = false) {
   const weights = Object.fromEntries(data.criteria.map(key => [key, fields[key].valueAsNumber]));
-  for (const [key, value] of Object.entries(weights)) document.getElementById(key + '-value').value = value;
+  for (const [key, value] of Object.entries(weights)) document.getElementById(key + '-value').textContent = String(value);
   for (const button of presetButtons) {
     const matches = data.criteria.every(key => presets[button.dataset.preset][key] === weights[key]);
     button.setAttribute('aria-pressed', String(matches));
@@ -141,6 +141,6 @@ form.addEventListener('reset', event => {
   applyWeights(data.weights);
   render(true);
 });
-for (const key of data.criteria) fields[key].setAttribute('aria-label', labels[key] + ' priority weight');
+
 render();
 status.textContent = 'Rankings update as you adjust the priorities.';
