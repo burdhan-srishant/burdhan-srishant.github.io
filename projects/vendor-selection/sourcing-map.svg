@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <title>Diagram of proposals flowing into weighted evaluation and a shortlist</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" stroke="#31445a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path fill="#1c2c41" d="M0 0h560v320H0z"/>
+  <path fill="url(#grid)" d="M0 0h560v320H0z"/>
+  <g stroke="#9d85c6" stroke-width="2">
+    <path d="M147 119h37l27 33m-64 60h37l27-33m125-14h36l28-26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m392 138 8 1-1 8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#8193ae" stroke-width="1.5" fill="#263b52">
+    <rect x="42" y="85" width="93" height="67" rx="6"/>
+    <rect x="50" y="92" width="97" height="67" rx="6"/>
+    <rect x="42" y="176" width="93" height="67" rx="6"/>
+    <rect x="50" y="183" width="97" height="67" rx="6"/>
+  </g>
+  <path d="M65 118h61m-61 12h48m-48 12h53m-53 67h62m-62 12h47m-47 12h54" stroke="#a9bdd5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="147" cy="119" r="4" fill="#e0ceff"/>
+  <circle cx="147" cy="212" r="4" fill="#e0ceff"/>
+  <rect x="211" y="107" width="126" height="117" rx="10" fill="#2f294c" stroke="#b298e3" stroke-width="2"/>
+  <path d="M232 139h83m-83 26h83m-83 26h83" stroke="#c7b6ea" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#dfceff">
+    <circle cx="258" cy="139" r="7"/><circle cx="292" cy="165" r="7"/><circle cx="270" cy="191" r="7"/>
+  </g>
+  <rect x="399" y="87" width="118" height="156" rx="8" fill="#263b52" stroke="#94a4bf" stroke-width="1.5"/>
+  <rect x="411" y="101" width="94" height="40" rx="4" fill="#e1d1ff"/>
+  <rect x="411" y="151" width="94" height="33" rx="4" fill="#354b64"/>
+  <rect x="411" y="194" width="94" height="33" rx="4" fill="#354b64"/>
+  <path d="m421 119 6 6 9-11m9 7h43" stroke="#32254f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M424 168h59m-59 43h47" stroke="#b7c7dc" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#c9d6e8" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">
+    <text x="97" y="283">PROPOSALS</text><text x="274" y="283">PRIORITIES</text><text x="458" y="283">SHORTLIST</text>
+  </g>
+</svg>
